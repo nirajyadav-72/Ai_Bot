@@ -4659,7 +4659,7 @@ async def compile_group_leaderboard(chat_id, context):
         # Dynamic Sorting: Pehle high score (Descending), fir kam time (Ascending)
         sorted_scores = sorted(final_scores.items(), key=lambda item: (-item[1]["points"], item[1]["total_time"]))[:50]
         
-        header = f"🏁 <b>The quiz '{escape_markdown(quiz_title)}' has finished!</b>\n"
+        header = f"🏁 <b>The quiz '{html_escape(str(quiz_title))}' has finished!</b>\n"
         header += f"📉 <b>Negative Marking Applied: -{db_neg_multiplier} per wrong answer</b>\n\n"
         
         subheader = f"📋 <b>{total_questions_answered} questions answered</b>\n"
@@ -4709,9 +4709,9 @@ async def compile_group_leaderboard(chat_id, context):
             
             # 🌟 FIX: Agar name @ se shuru hota hai (username hai), toh escape nahi karenge taaki link valid rahe
             if str(user_display_name).startswith("@"):
-                clean_username = user_display_name  # Keep pure clickable username
+                clean_username = html_escape(str(user_display_name))  # Keep pure clickable username
             else:
-                clean_username = escape_markdown(user_display_name) # Safe escape for normal names
+                clean_username = html_escape(str(user_display_name)) # Safe escape for normal names
                 
             score = meta["score"]
             wrong_count = meta["wrong"]
